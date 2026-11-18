@@ -14,3 +14,11 @@ Route::get('/pegawai/{id}/edit', [PegawaiController::class, 'edit'])->name('pega
 Route::put('/pegawai/{id}', [PegawaiController::class, 'update'])->name('pegawai.update');
 
 Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
+
+use App\Http\Controllers\SupplierController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::resource('supplier', SupplierController::class);
