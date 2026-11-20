@@ -11,8 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
-    })
+    $middleware->alias([
+        'role' => \App\Http\Middleware\EnsureUserRole::class,
+    ]);
+
+    $middleware->redirectGuestsTo(fn () => route('login'));
+    $middleware->redirectUsersTo(fn ($request) => $request->user()?->isAdmin()
+        ? route('admin.dashboard')
+        : route('dashboard'));
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
