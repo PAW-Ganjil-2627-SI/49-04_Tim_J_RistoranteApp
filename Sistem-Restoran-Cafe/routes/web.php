@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -28,7 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/menu', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/menu', [OrderController::class, 'order'])->name('orders.process');
 
-    // Khusus admin (URL dan nama route tetap sama seperti di buku-menu)
+    // Khusus admin (URL dan nama route tetap sama seperti di branch masing-masing)
     Route::middleware('role:admin')->group(function () {
         Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
 
@@ -36,6 +37,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/crud', [MenuController::class, 'store'])->name('menus.store');
         Route::put('/crud/{menu}', [MenuController::class, 'update'])->name('menus.update');
         Route::delete('/crud/{menu}', [MenuController::class, 'destroy'])->name('menus.destroy');
+
+        Route::resource('supplier', SupplierController::class);
     });
 
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
