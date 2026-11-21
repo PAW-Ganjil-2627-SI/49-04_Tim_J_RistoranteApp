@@ -3,6 +3,9 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -20,6 +23,20 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Pemesanan menu (semua user yang sudah login)
+    Route::get('/menu', [OrderController::class, 'index'])->name('orders.index');
+    Route::post('/menu', [OrderController::class, 'order'])->name('orders.process');
+
+    // Khusus admin (URL dan nama route tetap sama seperti di buku-menu)
+    Route::middleware('role:admin')->group(function () {
+        Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
+
+        Route::get('/crud', [MenuController::class, 'index'])->name('menus.index');
+        Route::post('/crud', [MenuController::class, 'store'])->name('menus.store');
+        Route::put('/crud/{menu}', [MenuController::class, 'update'])->name('menus.update');
+        Route::delete('/crud/{menu}', [MenuController::class, 'destroy'])->name('menus.destroy');
+    });
 
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
