@@ -1,4 +1,4 @@
-@extends('layouts.main')
+@extends('layouts.app')
 
 @section('content')
 <h3>{{ $supplier->exists ? 'Edit' : 'Tambah' }} Supplier Bahan Baku</h3>

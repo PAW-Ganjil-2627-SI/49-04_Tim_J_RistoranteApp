@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MejaController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PegawaiController;
@@ -31,23 +32,23 @@ Route::middleware('auth')->group(function () {
 
     // Khusus admin (URL dan nama route tetap sama seperti di branch masing-masing)
     Route::middleware('role:admin')->group(function () {
-        Route::delete('/pegawai/{id}', [PegawaiController::class, 'destroy'])->name('pegawai.destroy');
+        // Modul Staff & Pegawai
+        Route::resource('pegawai', PegawaiController::class)->except('show');
 
+        // Modul Master Meja & Area
+        Route::resource('meja', MejaController::class)->except('show');
+
+        // Modul Buku Menu
         Route::get('/crud', [MenuController::class, 'index'])->name('menus.index');
         Route::post('/crud', [MenuController::class, 'store'])->name('menus.store');
         Route::put('/crud/{menu}', [MenuController::class, 'update'])->name('menus.update');
         Route::delete('/crud/{menu}', [MenuController::class, 'destroy'])->name('menus.destroy');
 
+        // Modul Supplier Bahan Baku
         Route::resource('supplier', SupplierController::class);
     });
 
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-
-        // Placeholder modul (diisi anggota masing-masing, jangan ubah struktur):
-        // Modul Staff    -> feature/modul-staff
-        // Modul Menu     -> feature/modul-menu
-        // Modul Meja     -> feature/modul-meja
-        // Modul Supplier -> feature/modul-supplier
     });
 });

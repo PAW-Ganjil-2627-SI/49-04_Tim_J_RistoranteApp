@@ -7,15 +7,17 @@ use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
+    private const KATEGORI = ['ALL', 'Dessert', 'Main Course', 'Drink'];
+
     public function index()
     {
         $menus = Menu::all();
-        $kategoriList = ['ALL', 'Dessert', 'Main Course', 'Drink'];
-        $dipilih = [1, 3];
+        $kategoriList = self::KATEGORI;
+        $dipilih = [];
         $ringkasan = [];
         $total = 0;
-        return view('index', compact('menus', 'kategoriList', 'dipilih', 'ringkasan', 'total'));
 
+        return view('menu.index', compact('menus', 'kategoriList', 'dipilih', 'ringkasan', 'total'));
     }
 
     public function order(Request $request)
@@ -30,8 +32,8 @@ class OrderController extends Controller
         $menus = Menu::all();
         $ringkasan = Menu::whereIn('id', $dipilih)->get();
         $total = $ringkasan->sum('harga');
-        $kategoriList = ['ALL', 'Dessert', 'Main Course', 'Drink'];
+        $kategoriList = self::KATEGORI;
 
-        return view('index', compact('menus', 'kategoriList', 'dipilih', 'ringkasan', 'total'));
+        return view('menu.index', compact('menus', 'kategoriList', 'dipilih', 'ringkasan', 'total'));
     }
 }
