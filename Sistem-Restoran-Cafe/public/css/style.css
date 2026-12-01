@@ -1,0 +1,617 @@
+/* ==========================================================================
+   Resto & Cafe - Main Stylesheet
+   ========================================================================== */
+
+:root {
+    --rc-bg: #f7f4ef;
+    --rc-surface: #ffffff;
+    --rc-surface-muted: #faf7f2;
+    --rc-espresso: #231915;
+    --rc-espresso-hover: #3b2b24;
+    --rc-accent: #c26d2d;
+    --rc-accent-hover: #a85a20;
+    --rc-accent-soft: rgba(194, 109, 45, 0.16);
+    --rc-text: #231915;
+    --rc-text-muted: #6e645e;
+    --rc-border: #e6dfd5;
+    --rc-input-border: #d5cbc0;
+    --rc-green: #15803d;
+    --rc-green-hover: #166534;
+    --rc-green-soft: #dcfce7;
+    --rc-red: #b91c1c;
+    --rc-red-hover: #991b1b;
+    --rc-red-soft: #fee2e2;
+    --rc-amber-soft: #fef3c7;
+    --rc-shadow-sm: 0 2px 8px rgba(35, 25, 21, 0.05);
+    --rc-shadow-md: 0 8px 24px rgba(35, 25, 21, 0.08);
+    --rc-radius-sm: 8px;
+    --rc-radius-md: 12px;
+    --rc-radius-lg: 16px;
+    --rc-font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--rc-bg);
+    color: var(--rc-text);
+    font-family: var(--rc-font);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Navbar & App Shell (layouts/app.blade.php)
+   ========================================================================== */
+
+.app-body {
+    background-color: var(--rc-bg) !important;
+    min-height: 100vh;
+}
+
+.app-body .navbar {
+    background: linear-gradient(135deg, #1d1411 0%, #2d201b 100%) !important;
+    border-bottom: 2px solid var(--rc-accent);
+    box-shadow: 0 4px 14px rgba(29, 20, 17, 0.14);
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.app-body .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fffaf3 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.app-body main.container {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.app-body h3,
+.app-body h4 {
+    font-weight: 700;
+    color: var(--rc-text);
+    letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Cards (Dashboard, Auth, CRUD Forms, Tables)
+   ========================================================================== */
+
+.app-body .card {
+    background-color: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius-md);
+    box-shadow: var(--rc-shadow-sm) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.app-body .row .card.h-100:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--rc-shadow-md) !important;
+    border-color: #d6c8b8;
+}
+
+.app-body .card-title {
+    font-weight: 700;
+    color: var(--rc-text);
+}
+
+.app-body .card-body {
+    padding: 1.5rem;
+}
+
+/* ==========================================================================
+   Bootstrap Controls & Buttons Overrides
+   ========================================================================== */
+
+.app-body .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--rc-text);
+    margin-bottom: 0.4rem;
+}
+
+.app-body .form-control,
+.app-body .form-select {
+    border: 1px solid var(--rc-input-border);
+    border-radius: var(--rc-radius-sm);
+    padding: 0.58rem 0.85rem;
+    color: var(--rc-text);
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-body .form-control:focus,
+.app-body .form-select:focus {
+    border-color: var(--rc-accent);
+    box-shadow: 0 0 0 0.2rem var(--rc-accent-soft);
+}
+
+.app-body .btn,
+.meja-page .btn {
+    border-radius: var(--rc-radius-sm);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: all 0.16s ease;
+}
+
+.app-body .btn-sm,
+.meja-page .btn-sm {
+    padding: 0.32rem 0.72rem;
+    font-size: 0.84rem;
+}
+
+.app-body .btn-dark {
+    background-color: var(--rc-espresso);
+    border-color: var(--rc-espresso);
+    color: #ffffff;
+}
+
+.app-body .btn-dark:hover,
+.app-body .btn-dark:focus {
+    background-color: var(--rc-espresso-hover);
+    border-color: var(--rc-espresso-hover);
+}
+
+.app-body .btn-primary,
+.meja-page .btn-primary {
+    background-color: var(--rc-accent);
+    border-color: var(--rc-accent);
+    color: #ffffff;
+}
+
+.app-body .btn-primary:hover,
+.app-body .btn-primary:focus,
+.meja-page .btn-primary:hover,
+.meja-page .btn-primary:focus {
+    background-color: var(--rc-accent-hover);
+    border-color: var(--rc-accent-hover);
+}
+
+.app-body .btn-outline-dark {
+    color: var(--rc-espresso);
+    border-color: var(--rc-espresso);
+}
+
+.app-body .btn-outline-dark:hover {
+    background-color: var(--rc-espresso);
+    color: #ffffff;
+}
+
+.app-body .btn-outline-secondary {
+    color: var(--rc-text-muted);
+    border-color: var(--rc-input-border);
+    background-color: #ffffff;
+}
+
+.app-body .btn-outline-secondary:hover {
+    background-color: var(--rc-surface-muted);
+    color: var(--rc-text);
+    border-color: #bfb3a5;
+}
+
+/* ==========================================================================
+   Bootstrap Tables (pegawai/index, menu/crud, meja/index)
+   ========================================================================== */
+
+.app-body .table,
+.meja-page .table {
+    background-color: var(--rc-surface);
+    border-color: var(--rc-border);
+}
+
+.app-body .table thead th,
+.app-body .table-dark th,
+.meja-page .table thead th {
+    background-color: var(--rc-espresso) !important;
+    color: #fffaf3 !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-color: var(--rc-espresso) !important;
+    padding: 0.85rem 1rem;
+}
+
+.app-body .table td,
+.meja-page .table td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-color: var(--rc-border);
+}
+
+.app-body .table-hover tbody tr:hover,
+.meja-page .table-striped tbody tr:hover {
+    background-color: var(--rc-surface-muted);
+}
+
+/* ==========================================================================
+   Standalone Pegawai Forms (pegawai/create.blade.php, pegawai/edit.blade.php)
+   ========================================================================== */
+
+body:not(.app-body):not(.meja-page) .container {
+    max-width: 560px;
+    margin: 3rem auto;
+    padding: 0 1.25rem;
+}
+
+body:not(.app-body):not(.meja-page) .container>h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+    color: var(--rc-text);
+}
+
+body:not(.app-body):not(.meja-page) .container>p {
+    margin: 0 0 1.5rem;
+    color: var(--rc-text-muted);
+    font-size: 0.95rem;
+}
+
+.form-card {
+    background-color: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--rc-shadow-md);
+}
+
+.form-card>ul {
+    list-style: disc inside;
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--rc-red-soft);
+    border: 1px solid #fecaca;
+    border-radius: var(--rc-radius-sm);
+    color: var(--rc-red);
+    font-size: 0.9rem;
+}
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-card label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--rc-text);
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+}
+
+.form-card label:first-of-type {
+    margin-top: 0;
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--rc-text);
+    background-color: #ffffff;
+    border: 1px solid var(--rc-input-border);
+    border-radius: var(--rc-radius-sm);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    outline: none;
+    border-color: var(--rc-accent);
+    box-shadow: 0 0 0 3px var(--rc-accent-soft);
+}
+
+.form-card button[type="submit"] {
+    margin-top: 1.5rem;
+    padding: 0.7rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--rc-espresso);
+    border: none;
+    border-radius: var(--rc-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.1s ease;
+}
+
+.form-card button[type="submit"]:hover {
+    background-color: var(--rc-espresso-hover);
+}
+
+.form-card a {
+    display: inline-block;
+    text-align: center;
+    margin-top: 0.75rem;
+    padding: 0.62rem 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--rc-text-muted);
+    background-color: var(--rc-surface-muted);
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius-sm);
+    text-decoration: none;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.form-card a:hover {
+    background-color: #ede6dc;
+    color: var(--rc-text);
+}
+
+/* ==========================================================================
+   Supplier Module (supplier/index.blade.php, supplier/form.blade.php)
+   ========================================================================== */
+
+.alert-sukses {
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--rc-green-soft);
+    border: 1px solid #86efac;
+    border-radius: var(--rc-radius-sm);
+    color: #166534;
+    font-weight: 500;
+}
+
+.alert-error {
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--rc-red-soft);
+    border: 1px solid #fecaca;
+    border-radius: var(--rc-radius-sm);
+    color: var(--rc-red);
+}
+
+.alert-error ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.btn-hijau {
+    display: inline-block;
+    background-color: var(--rc-green);
+    border-color: var(--rc-green);
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--rc-radius-sm);
+    font-weight: 600;
+    transition: background-color 0.16s ease;
+}
+
+.btn-hijau:hover {
+    background-color: var(--rc-green-hover);
+    border-color: var(--rc-green-hover);
+    color: #ffffff !important;
+}
+
+main.container>.btn-hijau {
+    margin-top: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.btn-kecil {
+    padding: 0.3rem 0.72rem !important;
+    font-size: 0.83rem !important;
+    border-radius: 6px !important;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-edit {
+    background-color: var(--rc-amber-soft);
+    border: 1px solid #fcd34d;
+    color: #92400e !important;
+}
+
+.btn-edit:hover {
+    background-color: #fde68a;
+    color: #78350f !important;
+}
+
+.btn-hapus {
+    background-color: var(--rc-red-soft);
+    border: 1px solid #fca5a5;
+    color: var(--rc-red) !important;
+    cursor: pointer;
+}
+
+.btn-hapus:hover {
+    background-color: var(--rc-red);
+    border-color: var(--rc-red);
+    color: #ffffff !important;
+}
+
+.btn-batal {
+    background-color: var(--rc-surface-muted);
+    border: 1px solid var(--rc-input-border);
+    color: var(--rc-text-muted) !important;
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--rc-radius-sm);
+    font-weight: 600;
+}
+
+.btn-batal:hover {
+    background-color: #e9e2d8;
+    color: var(--rc-text) !important;
+}
+
+.form-hapus {
+    display: inline-block;
+    margin: 0 0 0 0.25rem;
+}
+
+.kosong {
+    text-align: center;
+    color: var(--rc-text-muted);
+    padding: 2.25rem 1rem !important;
+    font-style: italic;
+}
+
+/* Unclassed table in supplier/index.blade.php */
+.app-body main.container>table:not(.table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius-md);
+    overflow: hidden;
+    box-shadow: var(--rc-shadow-sm);
+}
+
+.app-body main.container>table:not(.table) thead th {
+    background-color: var(--rc-espresso);
+    color: #fffaf3;
+    font-weight: 600;
+    font-size: 0.86rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.85rem 1rem;
+    text-align: left;
+}
+
+.app-body main.container>table:not(.table) tbody td {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--rc-border);
+    vertical-align: middle;
+}
+
+.app-body main.container>table:not(.table) tbody tr:hover {
+    background-color: var(--rc-surface-muted);
+}
+
+/* Unclassed form in supplier/form.blade.php */
+.app-body main.container>form[action*="supplier"] {
+    max-width: 640px;
+    margin-top: 1rem;
+    background-color: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: var(--rc-radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--rc-shadow-sm);
+}
+
+.app-body main.container>form[action*="supplier"]>div {
+    margin-bottom: 1rem;
+}
+
+.app-body main.container>form[action*="supplier"] label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: var(--rc-text);
+}
+
+.app-body main.container>form[action*="supplier"] input,
+.app-body main.container>form[action*="supplier"] select {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--rc-input-border);
+    border-radius: var(--rc-radius-sm);
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--rc-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.app-body main.container>form[action*="supplier"] input:focus,
+.app-body main.container>form[action*="supplier"] select:focus {
+    outline: none;
+    border-color: var(--rc-accent);
+    box-shadow: 0 0 0 0.2rem var(--rc-accent-soft);
+}
+
+.app-body main.container>form[action*="supplier"] .btn {
+    margin-top: 0.5rem;
+    margin-right: 0.4rem;
+}
+
+/* ==========================================================================
+   Meja Page (meja/index.blade.php)
+   ========================================================================== */
+
+body.meja-page {
+    background-color: var(--rc-bg);
+    padding: 2rem 1.25rem;
+}
+
+.meja-page h2 {
+    font-weight: 700;
+    color: var(--rc-text);
+    margin-bottom: 1.5rem;
+}
+
+.meja-page .table-responsive {
+    border-radius: var(--rc-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--rc-border);
+    box-shadow: var(--rc-shadow-sm);
+    background-color: var(--rc-surface);
+}
+
+.meja-page .table {
+    margin-bottom: 0;
+}
+
+.meja-page .badge {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.meja-page .pagination {
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   Menu Filter & Order Cards (menu/index.blade.php)
+   ========================================================================== */
+
+.filter .btn.aktif {
+    background-color: var(--rc-espresso);
+    border-color: var(--rc-espresso);
+    color: #ffffff;
+}
+
+.menu-card .card:hover {
+    border-color: var(--rc-accent);
+    box-shadow: var(--rc-shadow-md) !important;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    body:not(.app-body):not(.meja-page) .container {
+        margin: 1.5rem auto;
+    }
+
+    .form-card {
+        padding: 1.25rem;
+    }
+
+    .app-body main.container>table:not(.table) {
+        display: block;
+        overflow-x: auto;
+    }
+}

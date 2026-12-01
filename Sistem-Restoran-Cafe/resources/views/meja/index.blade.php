@@ -6,44 +6,10 @@
     <title>Manage Tables</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background: #ffffff;
-            font-family: Arial, sans-serif;
-            padding: 25px;
-        }
-
-        h2 {
-            font-weight: 600;
-            margin-bottom: 25px;
-        }
-
-        .table thead th {
-            background-color: #343a40;
-            color: white;
-            font-weight: 500;
-            padding: 12px;
-        }
-
-        .table td {
-            vertical-align: middle;
-            padding: 12px;
-        }
-
-        .badge {
-            font-size: 12px;
-            padding: 7px 10px;
-            font-weight: 500;
-        }
-
-        .pagination {
-            justify-content: flex-end;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
-<body>
+<body class="meja-page">
 
 <div class="container-fluid">
 

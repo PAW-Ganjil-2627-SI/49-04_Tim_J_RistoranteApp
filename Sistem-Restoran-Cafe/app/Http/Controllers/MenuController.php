@@ -1,36 +1,68 @@
-@extends('layouts.app')
+<?php
 
-@section('title', 'Buku Menu')
+namespace App\Http\Controllers;
 
-@section('content')
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h3 class="mb-0">Buku Menu</h3>
-    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">Kembali</a>
-</div>
+use App\Models\Menu;
+use Illuminate\Http\Request;
 
-@if (session('success'))
-    <div class="alert alert-success">{{ session('success') }}</div>
-@endif
+class MenuController extends Controller
+{
+    public function index(Request $request)
+    {
+        $menus = Menu::orderByDesc('id')->get();
+        $editItem = null;
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <h5 class="card-title mb-3">{{ $editItem ? 'Edit Menu' : 'Tambah Menu' }}</h5>
+        if ($request->filled('edit')) {
+            $editItem = Menu::find($request->query('edit'));
+        }
 
-        <form action="{{ $editItem ? route('menus.update', $editItem->id) : route('menus.store') }}" method="POST">
-            @csrf
-            @if ($editItem)
-                @method('PUT')
-            @endif
+        return view('menu.crud', compact('menus', 'editItem'));
+    }
 
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <label class="form-label">Nama Menu</label>
-                    <input type="text" name="nama" class="form-control"
-                           value="{{ old('nama', $editItem->nama ?? '') }}" placeholder="Contoh: Pasta">
-                </div>
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'kategori' => 'required|in:Dessert,Main Course,Drink',
+            'harga' => 'required|numeric|min:1',
+        ], [
+            'nama.required' => 'Nama menu wajib diisi.',
+            'kategori.required' => 'Kategori wajib dipilih.',
+            'kategori.in' => 'Kategori tidak valid.',
+            'harga.required' => 'Harga wajib diisi.',
+            'harga.numeric' => 'Harga harus berupa angka.',
+            'harga.min' => 'Harga harus lebih dari 0.',
+        ]);
 
-                <div class="col-md-4">
-                    <label class="form-label">Kategori</label>
-                    <select name="kategori" class="form-select">
-                        @foreach (['Dessert', 'Main Course', 'Drink'] as $k)
-                            <option value="{{ $k }}"
+        Menu::create($validated);
+
+        return redirect()->route('menus.index')->with('success', 'Menu berhasil ditambahkan.');
+    }
+
+    public function update(Request $request, Menu $menu)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'kategori' => 'required|in:Dessert,Main Course,Drink',
+            'harga' => 'required|numeric|min:1',
+        ], [
+            'nama.required' => 'Nama menu wajib diisi.',
+            'kategori.required' => 'Kategori wajib dipilih.',
+            'kategori.in' => 'Kategori tidak valid.',
+            'harga.required' => 'Harga wajib diisi.',
+            'harga.numeric' => 'Harga harus berupa angka.',
+            'harga.min' => 'Harga harus lebih dari 0.',
+        ]);
+
+        $menu->update($validated);
+
+        return redirect()->route('menus.index')->with('success', 'Menu berhasil diperbarui.');
+    }
+
+    public function destroy(Menu $menu)
+    {
+        $menu->delete();
+
+        return redirect()->route('menus.index')->with('success', 'Menu berhasil dihapus.');
+    }
+}
