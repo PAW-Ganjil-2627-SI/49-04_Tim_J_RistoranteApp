@@ -1,13 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-<h3>Data Supplier Bahan Baku</h3>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h3 class="mb-0">Data Supplier Bahan Baku</h3>
+  <div class="d-flex gap-2">
+    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">Kembali</a>
+    <a href="{{ route('supplier.create') }}" class="btn btn-hijau">+ Tambah Supplier</a>
+  </div>
+</div>
 
 @if (session('success'))
   <div class="alert-sukses">{{ session('success') }}</div>
 @endif
-
-<a href="{{ route('supplier.create') }}" class="btn btn-hijau">+ Tambah Supplier</a>
 
 <table>
   <thead>

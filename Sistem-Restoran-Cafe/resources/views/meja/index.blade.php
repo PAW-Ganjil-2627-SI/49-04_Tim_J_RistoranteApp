@@ -13,7 +13,10 @@
 
 <div class="container-fluid">
 
-    <h2>Manage Tables</h2>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h2 class="mb-0">Manage Tables</h2>
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">Kembali</a>
+    </div>
 
     <div class="row mb-3 align-items-center">
 

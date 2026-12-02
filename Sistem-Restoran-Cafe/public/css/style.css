@@ -211,13 +211,15 @@ body {
     color: #ffffff;
 }
 
-.app-body .btn-outline-secondary {
+.app-body .btn-outline-secondary,
+.meja-page .btn-outline-secondary {
     color: var(--rc-text-muted);
     border-color: var(--rc-input-border);
     background-color: #ffffff;
 }
 
-.app-body .btn-outline-secondary:hover {
+.app-body .btn-outline-secondary:hover,
+.meja-page .btn-outline-secondary:hover {
     background-color: var(--rc-surface-muted);
     color: var(--rc-text);
     border-color: #bfb3a5;
