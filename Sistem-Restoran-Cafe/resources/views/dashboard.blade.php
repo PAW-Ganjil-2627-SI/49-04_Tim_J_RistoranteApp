@@ -2,13 +2,20 @@
 @section('title', 'Dashboard User')
 
 @section('content')
+@if (session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+@if (session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+@endif
+
 <div class="card shadow-sm mb-4 user-hero-card">
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3 p-4">
         <div>
             <span class="badge user-hero-badge mb-2">Selamat Datang</span>
             <h3 class="mb-1">Halo, {{ auth()->user()->name }}!</h3>
             <p class="text-muted mb-0">
-                Pilih hidangan favorit Anda melalui Buku Menu atau cek ketersediaan meja sebelum memesan.
+                Pilih hidangan favorit Anda melalui Buku Menu dan pilih meja yang tersedia untuk memesan.
             </p>
         </div>
         <a href="{{ route('orders.index') }}" class="btn btn-primary">
@@ -51,7 +58,7 @@
                 <div>
                     <div class="text-muted small mb-1">Akses Cepat</div>
                     <h5 class="card-title mb-1">Pemesanan Menu</h5>
-                    <p class="small text-muted mb-2">Filter kategori dan hitung total pesanan otomatis.</p>
+                    <p class="small text-muted mb-2">Pilih menu, atur jumlah, dan tentukan meja pilihan Anda.</p>
                 </div>
                 <a href="{{ route('orders.index') }}" class="btn btn-dark btn-sm w-100">Buka Menu Restoran</a>
             </div>
@@ -147,6 +154,79 @@
                 @endif
             </div>
         </div>
+    </div>
+</div>
+
+{{-- Riwayat Pesanan Saya --}}
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-0">Pesanan Saya Terbaru</h5>
+            <a href="{{ route('orders.index') }}" class="btn btn-sm btn-primary">+ Buat Pesanan</a>
+        </div>
+
+        @if ($orders->isEmpty())
+            <p class="text-muted text-center py-3 mb-0">Belum ada pesanan. Klik <strong>+ Buat Pesanan</strong> untuk memesan menu dan memilih meja.</p>
+        @else
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Meja</th>
+                            <th>Menu</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($orders as $order)
+                            <tr>
+                                <td class="fw-semibold">#{{ $order->id }}</td>
+                                <td>
+                                    @if ($order->meja)
+                                        Meja {{ $order->meja->nomor_meja }} ({{ $order->meja->zonasi }})
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td>
+                                    @foreach ($order->items as $item)
+                                        <div>{{ $item->menu->nama ?? 'Menu' }} x{{ $item->qty }}</div>
+                                    @endforeach
+                                    @if ($order->catatan)
+                                        <small class="text-muted">Catatan: {{ $order->catatan }}</small>
+                                    @endif
+                                </td>
+                                <td class="fw-semibold">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</td>
+                                <td>
+                                    @if ($order->status === 'Diproses')
+                                        <span class="badge bg-warning text-dark">Diproses</span>
+                                    @elseif ($order->status === 'Selesai')
+                                        <span class="badge bg-success">Selesai</span>
+                                    @else
+                                        <span class="badge bg-secondary">Dibatalkan</span>
+                                    @endif
+                                </td>
+                                <td class="text-end">
+                                    @if ($order->status === 'Diproses')
+                                        <form action="{{ route('orders.cancel', $order) }}" method="POST" class="d-inline"
+                                              onsubmit="return confirm('Batalkan pesanan ini dan kosongkan meja?')">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Batalkan</button>
+                                        </form>
+                                    @else
+                                        <span class="text-muted small">-</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 </div>
 @endsection

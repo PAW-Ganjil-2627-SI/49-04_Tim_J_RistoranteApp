@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     // Pemesanan menu (semua user yang sudah login)
     Route::get('/menu', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/menu', [OrderController::class, 'order'])->name('orders.process');
+    Route::patch('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 
     // Khusus admin (URL dan nama route tetap sama seperti di branch masing-masing)
     Route::middleware('role:admin')->group(function () {
