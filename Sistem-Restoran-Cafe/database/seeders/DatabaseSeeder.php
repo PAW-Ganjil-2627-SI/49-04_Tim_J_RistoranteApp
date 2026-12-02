@@ -32,4 +32,4 @@ class DatabaseSeeder extends Seeder
         $user->email_verified_at ??= now();
         $user->save();
     }
-}
+}   

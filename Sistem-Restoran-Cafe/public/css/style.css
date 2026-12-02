@@ -71,6 +71,29 @@ body {
     gap: 0.5rem;
 }
 
+.app-body .navbar .nav-link {
+    color: rgba(255, 250, 243, 0.78) !important;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.app-body .navbar .nav-link:hover {
+    color: #fffaf3 !important;
+}
+
+.user-hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #faf3ea 100%) !important;
+    border-left: 4px solid var(--rc-accent) !important;
+}
+
+.user-hero-badge {
+    background-color: var(--rc-accent-soft);
+    color: var(--rc-accent-hover);
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+}
+
 .app-body main.container {
     padding-top: 2rem !important;
     padding-bottom: 3rem !important;
